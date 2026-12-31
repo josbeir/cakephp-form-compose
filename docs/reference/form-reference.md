@@ -240,23 +240,27 @@ rendering. Ordinary labels are escaped; trusted markup requires `HtmlString`.
 
 ## unlock() {#unlock}
 
-For a collection whose rows are added or removed in JavaScript, explicitly unlock
-its CakePHP dot path while the form is open:
+To let JavaScript omit a field in a collection, pass its full dot path while the
+form is open. The field can be unlocked before or after rendering it.
 
 ```php
 $form = $this->Form->bind($team);
 echo $form->open();
-$form->unlock('members');
+$form->unlock('members.0.name');
 echo $form->control('members.0.name');
+echo $form->control('members.0.email');
 echo $form->close();
 ```
 
-`unlock(string $path): void` allows the named field and its descendants to be
-omitted, changed, or added without failing CakePHP form protection. Other fields
-and form sessions retain their protection. Call it before or after rendering the
-collection's controls, while the form is open. Use it only for application-managed
-inputs, and validate and authorize submitted rows in the application. It requires
-an open session and does not enable protection when FormProtectionComponent is absent.
+With form protection enabled, the first member's name may be omitted. The email
+field must still be submitted. Validate and authorize all submitted values in
+the application.
+
+`unlock(string $path): void` uses CakePHP's exact and suffix matching rules.
+A short path such as `name` can match multiple fields. Unlocking `members` does
+not unlock `members.0.name` or permit arbitrary row additions or removals.
+Specify each field path that may vary. Calling `unlock()` requires an open session
+and does not enable protection when FormProtectionComponent is absent.
 
 ## close() {#close}
 

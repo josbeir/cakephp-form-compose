@@ -149,12 +149,11 @@ class FormSession
     }
 
     /**
-     * Allow an explicitly named field or collection to change outside the rendered input set.
+     * Allow a field to change or be omitted using CakePHP's field matching rules.
      *
-     * Call after open() and before close(), using CakePHP dot paths such as comments.
-     * The path may be unlocked before or after rendering its inputs.
-     * Unlocking a collection permits added, removed, or changed descendants; validate
-     * and authorize their submitted values in the application as usual.
+     * Use a full dot path such as members.0.name after open() and before close().
+     * A collection path does not unlock its descendants. Short paths can match
+     * the end of multiple field names. Validate and authorize submitted values.
      */
     public function unlock(string $path): void
     {

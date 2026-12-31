@@ -163,12 +163,13 @@ class FormSessionTest extends CompositionTestCase
         $this->assertCannotRenderAgain($complete);
     }
 
-    public function testUnlockedCollectionsAllowRowChangesWithoutUnlockingOtherFieldsOrForms(): void
+    public function testExplicitRowUnlocksPreserveOtherFieldsAndForms(): void
     {
         $helper = $this->helper(attributes: ['formTokenData' => []]);
         $form = $helper->form()->url('/team')->bind();
         $html = $form->open();
-        $form->unlock('members');
+        $form->unlock('members.0.id');
+        $form->unlock('members.1.id');
         $html .= $form->control('members.0.id')->type('hidden')->value('1')->render();
         $html .= $form->control('team_id')->type('hidden')->value('7')->render();
         $html .= $form->close();
@@ -189,8 +190,10 @@ class FormSessionTest extends CompositionTestCase
     }
 
     #[DataProvider('collectionUnlockOrders')]
-    public function testCollectionUnlocksApplyRegardlessOfRenderingOrder(string $path, string $unlockAt): void
-    {
+    public function testCollectionPathKeepsDescendantsProtectedRegardlessOfRenderingOrder(
+        string $path,
+        string $unlockAt,
+    ): void {
         $helper = $this->helper(attributes: ['formTokenData' => []]);
         $form = $helper->form()->url('/team')->bind();
         $html = $form->open();
@@ -213,19 +216,29 @@ class FormSessionTest extends CompositionTestCase
         $html .= $form->close();
         $session = $helper->getView()->getRequest()->getSession()->id();
         $data = ['team_id' => '7', 'memberships' => 'protected', '_Token' => $this->tokens($html)];
-        static::assertTrue(new FormProtector()->validate($data, '/team', $session));
-        $unchanged = Hash::insert($data, $path, [['id' => '1', 'name' => 'Alice', 'email' => 'a@example.test']]);
-        static::assertTrue(new FormProtector()->validate($unchanged, '/team', $session));
-        $changed = Hash::insert($data, $path, [['id' => '2', 'name' => 'Bob'], ['id' => '3', 'name' => 'Carol']]);
-        static::assertTrue(new FormProtector()->validate($changed, '/team', $session));
-        static::assertFalse(new FormProtector()->validate($changed + ['injected' => 'extra'], '/team', $session));
+        $row = ['id' => '1', 'name' => 'Alice', 'email' => 'a@example.test'];
+        $valid = Hash::insert($data, $path, [$row]);
+        static::assertTrue(new FormProtector()->validate($valid, '/team', $session));
+
+        static::assertFalse(new FormProtector()->validate($data, '/team', $session));
         static::assertFalse(new FormProtector()->validate(
-            array_replace($changed, ['team_id' => '8']),
+            Hash::insert($valid, $path . '.0.id', '2'),
             '/team',
             $session,
         ));
         static::assertFalse(new FormProtector()->validate(
-            array_replace($changed, ['memberships' => 'tampered']),
+            Hash::insert($valid, $path . '.1', $row),
+            '/team',
+            $session,
+        ));
+        static::assertFalse(new FormProtector()->validate($valid + ['injected' => 'extra'], '/team', $session));
+        static::assertFalse(new FormProtector()->validate(
+            array_replace($valid, ['team_id' => '8']),
+            '/team',
+            $session,
+        ));
+        static::assertFalse(new FormProtector()->validate(
+            array_replace($valid, ['memberships' => 'tampered']),
             '/team',
             $session,
         ));
@@ -264,7 +277,7 @@ class FormSessionTest extends CompositionTestCase
         static::assertFalse(new FormProtector()->validate($data, '/team', $session));
     }
 
-    public function testCollectionCanBeUnlockedAfterAFailedClosing(): void
+    public function testIndividualRowFieldsCanBeUnlockedAfterAFailedClosing(): void
     {
         $helper = $this->helper(attributes: ['formTokenData' => []]);
         $renderer = new FailOnceRenderer(new PhpRenderer($helper->getView()), 'form', 'close');
@@ -280,7 +293,8 @@ class FormSessionTest extends CompositionTestCase
             static::assertSame('Template failed', $runtimeException->getMessage());
         }
 
-        $form->unlock('members');
+        $form->unlock('members.0.name');
+        $form->unlock('members.0.id');
         $html .= $form->close();
         $session = $helper->getView()->getRequest()->getSession()->id();
         $data = ['team_id' => '7', '_Token' => $this->tokens($html)];
