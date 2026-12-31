@@ -236,7 +236,8 @@ echo $form->submit('Save')
 a renderable button. Setters include `type(string)`, `name(?string)`,
 `value(mixed)`, `disabled(bool = true)`, and common presentation methods.
 Named enabled buttons participate in the submission contract after successful
-rendering. Ordinary labels are escaped; trusted markup requires `HtmlString`.
+rendering. Ordinary labels are escaped. For trusted markup, pass `HtmlString` or another
+implementation of `Cake\View\HtmlStringableInterface`.
 
 ## unlock() {#unlock}
 

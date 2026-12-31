@@ -184,8 +184,9 @@ echo $form->control('audience')->choices([
 ]);
 ```
 
-Labels are escaped unless wrapped in trusted `HtmlString`. Lazy choice iterables are
-consumed when rendering. An explicit non-choice type retains its type and does not
+Labels are escaped unless they implement `Cake\View\HtmlStringableInterface`.
+Lazy choice iterables are consumed when rendering.
+An explicit non-choice type retains its type and does not
 consume those iterators. Backed enum classes supply cases in declaration order;
 iterable keys do not replace case backing values. Pure enums are rejected.
 CakePHP schema `enum-*` types discover registered backed enums automatically,
