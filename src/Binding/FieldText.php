@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace FormCompose\Binding;
 
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use Closure;
 use FormCompose\Configuration\FieldConfig;
 use InvalidArgumentException;
@@ -39,10 +39,10 @@ final class FieldText
                     $text !== null
                     && $text !== false
                     && !is_string($text)
-                    && !$text instanceof HtmlStringable
+                    && !$text instanceof HtmlStringableInterface
                 ) {
                     throw new InvalidArgumentException(
-                        'The ' . $key . ' closure must return a string, HtmlStringable, false, or null.',
+                        'The ' . $key . ' closure must return a string, HtmlStringableInterface, false, or null.',
                     );
                 }
             }

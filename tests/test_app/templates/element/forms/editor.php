@@ -6,7 +6,7 @@ use Cake\View\HtmlString;
  * @var \FormCompose\Form\FormSession $form
  * @var string $body
  * @var string $summary
- * @var string|\Cake\View\HtmlStringable|false $submit
+ * @var string|\Cake\View\HtmlStringableInterface|false $submit
  * @var \FormCompose\Configuration\ButtonConfig $submitConfig
  * @var array{caption?: string} $templateData
  */

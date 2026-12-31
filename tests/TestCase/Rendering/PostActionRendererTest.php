@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace FormCompose\Test\TestCase\Rendering;
 
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use FormCompose\Binding\FormBinding;
 use FormCompose\Blueprint\BlueprintFactory;
 use FormCompose\Configuration\FormConfig;
@@ -71,7 +71,7 @@ class PostActionRendererTest extends FormTestCase
                         ->bind(),
                 ) extends PostActionRenderer {
                     protected function trigger(
-                        string|HtmlStringable $label,
+                        string|HtmlStringableInterface $label,
                         PostAction $action,
                         FormSession $form,
                         RenderContext $rendering,

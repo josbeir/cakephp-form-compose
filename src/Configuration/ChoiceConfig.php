@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace FormCompose\Configuration;
 
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use FormCompose\Rendering\Attributes;
 
 /** Immutable authoring metadata for an individual select, radio, or checkbox choice. */
@@ -12,7 +12,7 @@ final readonly class ChoiceConfig
     /** Start immutable fluent metadata for one submitted choice value. */
     public static function builder(
         mixed $value,
-        string|HtmlStringable|Unspecified|null $label = Unspecified::Value,
+        string|HtmlStringableInterface|Unspecified|null $label = Unspecified::Value,
     ): self {
         return new self($value, $label);
     }
@@ -20,7 +20,7 @@ final readonly class ChoiceConfig
     /** @param array<string, mixed> $attributes Per-choice integration attributes. */
     public function __construct(
         public mixed $value,
-        public string|HtmlStringable|Unspecified|null $label = Unspecified::Value,
+        public string|HtmlStringableInterface|Unspecified|null $label = Unspecified::Value,
         public array $attributes = [],
         public ?string $id = null,
     ) {
@@ -40,7 +40,7 @@ final readonly class ChoiceConfig
     }
 
     /** Return a choice with explicit text, including an intentionally blank label. */
-    public function label(string|HtmlStringable|null $label): self
+    public function label(string|HtmlStringableInterface|null $label): self
     {
         return clone($this, ['label' => $label]);
     }

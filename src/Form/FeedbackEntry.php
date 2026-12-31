@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace FormCompose\Form;
 
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use FormCompose\Binding\FieldPath;
 use FormCompose\Form\Field\BoundField;
 use FormCompose\Form\Field\ErrorTargetProviderInterface;
@@ -22,7 +22,7 @@ final readonly class FeedbackEntry
      * @param list<string> $messages Existing validation messages, always escaped when rendered.
      */
     public function __construct(
-        public string|HtmlStringable $label,
+        public string|HtmlStringableInterface $label,
         public array $messages,
         public ?string $target = null,
     ) {
@@ -42,7 +42,7 @@ final readonly class FeedbackEntry
             return null;
         }
 
-        /** @var string|HtmlStringable|false $label */
+        /** @var string|HtmlStringableInterface|false $label */
         $label = $field->state->config->label ?? FieldPath::label($field->state->path);
 
         return new self(

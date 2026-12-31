@@ -4,7 +4,8 @@ declare(strict_types=1);
 namespace FormCompose\Test\TestCase\Rendering;
 
 use Cake\View\Form\ArrayContext;
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlString;
+use Cake\View\HtmlStringableInterface;
 use FormCompose\Configuration\ChoiceConfig;
 use FormCompose\Configuration\ChoiceGroupConfig;
 use FormCompose\Test\Fixture\Authoring\EmptyForm;
@@ -15,8 +16,22 @@ use FormCompose\Test\FormTestCase;
 /**
  * Verifies application-defined trusted content through public form entry points.
  */
-class HtmlStringableTest extends FormTestCase
+class HtmlStringableInterfaceTest extends FormTestCase
 {
+    public function testSubmitPreservesCakeHtmlStringAndEscapesPlainText(): void
+    {
+        $helper = $this->helper();
+        $markup = '<strong>Save</strong>';
+        static::assertStringContainsString(
+            '<strong>Save</strong></button>',
+            $helper->form()->blueprint(TitleForm::class)->submit(new HtmlString($markup))->render(),
+        );
+        static::assertStringContainsString(
+            '&lt;strong&gt;Save&lt;/strong&gt;</button>',
+            $helper->form()->blueprint(TitleForm::class)->submit($markup)->render(),
+        );
+    }
+
     public function testDeferredFieldTextAndSummaryPreserveTheHtmlContract(): void
     {
         $label = new CustomHtml('<strong>Title</strong>');
@@ -25,8 +40,8 @@ class HtmlStringableTest extends FormTestCase
             ->form(new ArrayContext(['errors' => ['title' => ['invalid' => '<Invalid>']]]))
             ->bind();
         $field = $form->field('title')
-            ->label(static fn(): HtmlStringable => $label)
-            ->help(static fn(): HtmlStringable => $help)
+            ->label(static fn(): HtmlStringableInterface => $label)
+            ->help(static fn(): HtmlStringableInterface => $help)
             ->resolve();
         static::assertSame($label, $field->state->config->label);
         static::assertSame($help, $field->state->config->help);

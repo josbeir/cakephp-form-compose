@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace FormCompose\Blueprint;
 
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use FormCompose\Binding\FieldPath;
 use FormCompose\Binding\RepeatedErrors;
 use FormCompose\Form\FormSession;
@@ -88,11 +88,11 @@ class RepeatedView
     /**
      * Read an explicit or conventional collection label for feedback.
      */
-    public function label(): string|HtmlStringable
+    public function label(): string|HtmlStringableInterface
     {
         /** @var mixed $label */
         $label = $this->definition->config->label ?? FieldPath::label($this->definition->path);
 
-        return $label instanceof HtmlStringable ? $label : (string)$label;
+        return $label instanceof HtmlStringableInterface ? $label : (string)$label;
     }
 }

@@ -168,7 +168,7 @@ class DeferredTextTest extends FormTestCase
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage(
-            'The ' . $key . ' closure must return a string, HtmlStringable, false, or null.',
+            'The ' . $key . ' closure must return a string, HtmlStringableInterface, false, or null.',
         );
         $builder = $this->helper()->form()->bind()->field('title');
         if ($key === 'label') {

@@ -5,7 +5,7 @@ use Cake\View\HtmlString;
 
 /**
  * @var list<\FormCompose\Form\FeedbackEntry> $entries
- * @var string|\Cake\View\HtmlStringable $title
+ * @var string|\Cake\View\HtmlStringableInterface $title
  * @var \FormCompose\Rendering\Attributes $attributes
  * @var \FormCompose\Rendering\Attributes $titleAttributes
  */

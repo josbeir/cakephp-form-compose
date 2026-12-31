@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace FormCompose\Form;
 
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use Closure;
 use FormCompose\Binding\FieldResolver;
 use FormCompose\Binding\FormBinding;
@@ -371,7 +371,7 @@ class FormSession
      * Render a themed button and register its optional submission only after rendering succeeds.
      *
      */
-    public function submit(string|HtmlStringable $label, ?ButtonConfig $config = null): ButtonBuilder
+    public function submit(string|HtmlStringableInterface $label, ?ButtonConfig $config = null): ButtonBuilder
     {
         return new ButtonBuilder(fn(ButtonConfig $settings): string => $this->renderButton(
             $label,
@@ -380,7 +380,7 @@ class FormSession
     }
 
     /** Commit a named button only after its template has succeeded. */
-    protected function renderButton(string|HtmlStringable $label, ButtonConfig $config): string
+    protected function renderButton(string|HtmlStringableInterface $label, ButtonConfig $config): string
     {
         $this->lifecycle->assertOpen();
         $attributes = $this->rendering

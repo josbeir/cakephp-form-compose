@@ -7,7 +7,7 @@ use Cake\View\Form\ContextFactory;
 use Cake\View\Form\ContextInterface;
 use Cake\View\Helper;
 use Cake\View\Helper\HtmlHelper;
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use FormCompose\Binding\FormBinding;
 use FormCompose\Binding\TypeMap;
 use FormCompose\Blueprint\BlueprintFactory;
@@ -93,7 +93,7 @@ class FormHelper extends Helper
      *
      */
     public function postButton(
-        string|HtmlStringable $label,
+        string|HtmlStringableInterface $label,
         array|string $url,
         ?ActionConfig $config = null,
         Theme|string|null $theme = null,
@@ -119,7 +119,7 @@ class FormHelper extends Helper
      *
      */
     public function postLink(
-        string|HtmlStringable $label,
+        string|HtmlStringableInterface $label,
         array|string|null $url = null,
         ?ActionConfig $config = null,
         Theme|string|null $theme = null,

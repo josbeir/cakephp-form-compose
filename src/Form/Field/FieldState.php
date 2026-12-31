@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace FormCompose\Form\Field;
 
 use Cake\View\HtmlString;
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use FormCompose\Binding\FieldPath;
 use FormCompose\Configuration\FieldConfig;
 
@@ -81,10 +81,10 @@ final readonly class FieldState
      */
     public function labelText(): string
     {
-        /** @var string|HtmlStringable|false $label Resolved by FieldText before state construction. */
+        /** @var string|HtmlStringableInterface|false $label Resolved by FieldText before state construction. */
         $label = $this->config->label ?? FieldPath::label($this->path);
 
-        return HtmlString::render($label instanceof HtmlStringable ? $label : (string)$label);
+        return HtmlString::render($label instanceof HtmlStringableInterface ? $label : (string)$label);
     }
 
     /**
@@ -92,9 +92,9 @@ final readonly class FieldState
      */
     public function helpText(): string
     {
-        /** @var string|HtmlStringable|false $help Resolved by FieldText before state construction. */
+        /** @var string|HtmlStringableInterface|false $help Resolved by FieldText before state construction. */
         $help = $this->config->help ?? '';
 
-        return HtmlString::render($help instanceof HtmlStringable ? $help : (string)$help);
+        return HtmlString::render($help instanceof HtmlStringableInterface ? $help : (string)$help);
     }
 }

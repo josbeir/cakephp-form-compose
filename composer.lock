@@ -62,12 +62,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/cakephp/cakephp.git",
-                "reference": "4093811ba968b8360e88e6fd9e310f1ed15346fd"
+                "reference": "fcfafa093cefb40ec620041aec0e6279b5534a1e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cakephp/cakephp/zipball/4093811ba968b8360e88e6fd9e310f1ed15346fd",
-                "reference": "4093811ba968b8360e88e6fd9e310f1ed15346fd",
+                "url": "https://api.github.com/repos/cakephp/cakephp/zipball/fcfafa093cefb40ec620041aec0e6279b5534a1e",
+                "reference": "fcfafa093cefb40ec620041aec0e6279b5534a1e",
                 "shasum": ""
             },
             "require": {
@@ -118,9 +118,8 @@
                 "cakephp/validation": "self.version"
             },
             "require-dev": {
-                "boundwize/structarmed": "^0.19",
+                "boundwize/structarmed": "^0.23",
                 "cakephp/cakephp-codesniffer": "6.x-dev",
-                "cakephp/mago-rules": "dev-main",
                 "http-interop/http-factory-tests": "^2.0",
                 "mockery/mockery": "^1.6.12",
                 "paragonie/csp-builder": "^3.0.2",
@@ -146,7 +145,8 @@
                     "src/ORM/bootstrap.php",
                     "src/Routing/functions.php",
                     "src/Utility/bootstrap.php",
-                    "src/View/functions.php"
+                    "src/View/functions.php",
+                    "src/Database/Expression/functions.php"
                 ],
                 "psr-4": {
                     "Cake\\": "src/"
@@ -180,8 +180,8 @@
                 "issues": "https://github.com/cakephp/cakephp/issues",
                 "source": "https://github.com/cakephp/cakephp"
             },
-            "time": "2026-11-08T13:42:16+00:00",
-            "published-time": "2026-11-08T13:42:22+00:00"
+            "time": "2026-12-31T16:27:32+00:00",
+            "published-time": "2026-12-31T16:27:51+00:00"
         },
         {
             "name": "cakephp/chronos",

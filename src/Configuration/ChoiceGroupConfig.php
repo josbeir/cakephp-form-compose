@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace FormCompose\Configuration;
 
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use FormCompose\Rendering\Attributes;
 
 /** Immutable named choice group; its iterable is consumed only by choice rendering. */
@@ -17,7 +17,7 @@ final readonly class ChoiceGroupConfig
      * @param array<string, mixed> $attributes Group attributes.
      */
     public function __construct(
-        public string|HtmlStringable $label,
+        public string|HtmlStringableInterface $label,
         iterable $choices = [],
         public array $attributes = [],
     ) {
@@ -26,7 +26,7 @@ final readonly class ChoiceGroupConfig
     }
 
     /** @param iterable<array-key, mixed> $choices Group children, consumed only when rendering. */
-    public static function builder(string|HtmlStringable $label, iterable $choices = []): self
+    public static function builder(string|HtmlStringableInterface $label, iterable $choices = []): self
     {
         return new self($label, $choices);
     }

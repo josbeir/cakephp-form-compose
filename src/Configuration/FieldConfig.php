@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace FormCompose\Configuration;
 
 use BackedEnum;
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use Closure;
 use DateTimeZone;
 use InvalidArgumentException;
@@ -57,8 +57,8 @@ final class FieldConfig extends Configuration
     /** Initialize common named settings; fluent methods return independent configurations. */
     public function __construct(
         string|Unspecified|null $type = Unspecified::Value,
-        string|HtmlStringable|Closure|Unspecified|false|null $label = Unspecified::Value,
-        string|HtmlStringable|Closure|Unspecified|false|null $help = Unspecified::Value,
+        string|HtmlStringableInterface|Closure|Unspecified|false|null $label = Unspecified::Value,
+        string|HtmlStringableInterface|Closure|Unspecified|false|null $help = Unspecified::Value,
     ) {
         parent::__construct(array_filter(
             ['type' => $type, 'label' => $label, 'help' => $help],
@@ -124,7 +124,7 @@ final class FieldConfig extends Configuration
     }
 
     /** The configured label setting. */
-    public string|HtmlStringable|Closure|false|null $label {
+    public string|HtmlStringableInterface|Closure|false|null $label {
         get {
             /** @var mixed $value */
             $value = $this->values['label'] ?? null;
@@ -132,7 +132,7 @@ final class FieldConfig extends Configuration
                 $value === null
                     || $value === false
                     || is_string($value)
-                    || $value instanceof HtmlStringable
+                    || $value instanceof HtmlStringableInterface
                     || $value instanceof Closure,
                 'Field text retains a supported text or deferred value.',
             );
@@ -142,7 +142,7 @@ final class FieldConfig extends Configuration
     }
 
     /** The configured help setting. */
-    public string|HtmlStringable|Closure|false|null $help {
+    public string|HtmlStringableInterface|Closure|false|null $help {
         get {
             /** @var mixed $value */
             $value = $this->values['help'] ?? null;
@@ -150,7 +150,7 @@ final class FieldConfig extends Configuration
                 $value === null
                     || $value === false
                     || is_string($value)
-                    || $value instanceof HtmlStringable
+                    || $value instanceof HtmlStringableInterface
                     || $value instanceof Closure,
                 'Field text retains a supported text or deferred value.',
             );
@@ -171,13 +171,13 @@ final class FieldConfig extends Configuration
     }
 
     /** Return configuration with an explicit label setting. */
-    public function label(string|HtmlStringable|Closure|false|null $value): static
+    public function label(string|HtmlStringableInterface|Closure|false|null $value): static
     {
         return $this->changed('label', $value);
     }
 
     /** Return configuration with an explicit help setting. */
-    public function help(string|HtmlStringable|Closure|false|null $value): static
+    public function help(string|HtmlStringableInterface|Closure|false|null $value): static
     {
         return $this->changed('help', $value);
     }

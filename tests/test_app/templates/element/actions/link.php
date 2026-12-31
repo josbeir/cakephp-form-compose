@@ -5,7 +5,7 @@ use Cake\View\HtmlString;
 
 /**
  * @var \FormCompose\Rendering\Attributes $attributes
- * @var string|\Cake\View\HtmlStringable $label
+ * @var string|\Cake\View\HtmlStringableInterface $label
  * @var array{marker: string} $templateData
  */
 ?>

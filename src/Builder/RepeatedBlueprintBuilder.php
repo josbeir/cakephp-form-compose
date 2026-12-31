@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace FormCompose\Builder;
 
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use Closure;
 use FormCompose\Blueprint\RepeatedDefinition;
 use FormCompose\Configuration\EmbedConfig;
@@ -15,7 +15,7 @@ use FormCompose\Configuration\EmbedConfig;
 class RepeatedBlueprintBuilder extends ConfigurationBuilder
 {
     /** Set label on this mutable builder. */
-    public function label(string|HtmlStringable|null $value): static
+    public function label(string|HtmlStringableInterface|null $value): static
     {
         $this->configuration = $this->config()->label($value);
 
