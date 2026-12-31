@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace FormCompose\Form\Field;
 
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use FormCompose\Rendering\Attributes;
 
 /**
@@ -23,7 +23,7 @@ final readonly class Choice
      */
     public function __construct(
         public string $kind,
-        public string|HtmlStringable $label,
+        public string|HtmlStringableInterface $label,
         public Attributes $attributes,
         public array $children = [],
         public array $presentation = [],

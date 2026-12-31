@@ -3,18 +3,18 @@ declare(strict_types=1);
 
 namespace FormCompose\Configuration;
 
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 
 /** Immutable embed configuration captured before binding or rendering. */
 final class EmbedConfig extends Configuration
 {
     /** The configured label setting. */
-    public string|HtmlStringable|null $label {
+    public string|HtmlStringableInterface|null $label {
         get {
             /** @var mixed $value */
             $value = $this->values['label'] ?? null;
             assert(
-                $value === null || is_string($value) || $value instanceof HtmlStringable,
+                $value === null || is_string($value) || $value instanceof HtmlStringableInterface,
                 'Typed configuration must retain its declared value type.',
             );
 
@@ -23,7 +23,7 @@ final class EmbedConfig extends Configuration
     }
 
     /** Return configuration with an explicit label setting. */
-    public function label(string|HtmlStringable|null $value): static
+    public function label(string|HtmlStringableInterface|null $value): static
     {
         return $this->changed('label', $value);
     }
@@ -47,7 +47,7 @@ final class EmbedConfig extends Configuration
 
     /** Initialize common named settings without losing explicit null values. */
     public function __construct(
-        string|HtmlStringable|Unspecified|null $label = Unspecified::Value,
+        string|HtmlStringableInterface|Unspecified|null $label = Unspecified::Value,
         bool|Unspecified $errors = Unspecified::Value,
     ) {
         parent::__construct(array_filter(

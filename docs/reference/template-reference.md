@@ -356,7 +356,7 @@ use Cake\View\HtmlString;
 
 /**
  * @var list<\FormCompose\Form\FeedbackEntry> $entries
- * @var string|\Cake\View\HtmlStringable $title
+ * @var string|\Cake\View\HtmlStringableInterface $title
  * @var \FormCompose\Rendering\Attributes $attributes
  * @var \FormCompose\Rendering\Attributes $titleAttributes
  */
@@ -507,8 +507,8 @@ echo $form->submit(html('<strong>Save article</strong>'));
 `Cake\View\html(string $html): HtmlString` wraps trusted markup. The explicit
 `new HtmlString(string $value)` constructor is also available. Cast the result to a
 string to read its markup.
-`HtmlString::render(string|HtmlStringable $text): string` escapes ordinary strings and preserves an
-implementation of `Cake\View\HtmlStringable`, including `HtmlString` and application-owned
+`HtmlString::render(string|HtmlStringableInterface $text): string` escapes ordinary strings and preserves an
+implementation of `Cake\View\HtmlStringableInterface`, including `HtmlString` and application-owned
 components. Custom templates should use this method when outputting content.
 Attribute values always go through the attribute bag's escaping.
 

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace FormCompose\Rendering;
 
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use Cake\View\View;
 use Closure;
 use FormCompose\Configuration\ActionConfig;
@@ -35,7 +35,7 @@ class PostActionRenderer
      *
      */
     public function render(
-        string|HtmlStringable $label,
+        string|HtmlStringableInterface $label,
         array|string|null $url,
         ActionConfig $config,
         string $kind,
@@ -69,7 +69,7 @@ class PostActionRenderer
      * Reuse normal button rendering or render a link associated with the action form.
      */
     protected function trigger(
-        string|HtmlStringable $label,
+        string|HtmlStringableInterface $label,
         PostAction $action,
         FormSession $form,
         RenderContext $rendering,

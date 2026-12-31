@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace FormCompose\Form;
 
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use Closure;
 use FormCompose\Binding\FieldResolver;
 use FormCompose\Binding\FormBinding;
@@ -149,12 +149,11 @@ class FormSession
     }
 
     /**
-     * Allow an explicitly named field or collection to change outside the rendered input set.
+     * Allow a field to change or be omitted using CakePHP's field matching rules.
      *
-     * Call after open() and before close(), using CakePHP dot paths such as comments.
-     * The path may be unlocked before or after rendering its inputs.
-     * Unlocking a collection permits added, removed, or changed descendants; validate
-     * and authorize their submitted values in the application as usual.
+     * Use a full dot path such as members.0.name after open() and before close().
+     * A collection path does not unlock its descendants. Short paths can match
+     * the end of multiple field names. Validate and authorize submitted values.
      */
     public function unlock(string $path): void
     {
@@ -371,7 +370,7 @@ class FormSession
      * Render a themed button and register its optional submission only after rendering succeeds.
      *
      */
-    public function submit(string|HtmlStringable $label, ?ButtonConfig $config = null): ButtonBuilder
+    public function submit(string|HtmlStringableInterface $label, ?ButtonConfig $config = null): ButtonBuilder
     {
         return new ButtonBuilder(fn(ButtonConfig $settings): string => $this->renderButton(
             $label,
@@ -380,7 +379,7 @@ class FormSession
     }
 
     /** Commit a named button only after its template has succeeded. */
-    protected function renderButton(string|HtmlStringable $label, ButtonConfig $config): string
+    protected function renderButton(string|HtmlStringableInterface $label, ButtonConfig $config): string
     {
         $this->lifecycle->assertOpen();
         $attributes = $this->rendering

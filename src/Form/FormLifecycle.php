@@ -80,7 +80,7 @@ class FormLifecycle
     }
 
     /**
-     * Explicitly unlock a field or collection while this form is open.
+     * Pass a field path to CakePHP form protection while this form is open.
      */
     public function unlock(string $path): void
     {

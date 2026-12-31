@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace FormCompose\Builder;
 
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use Closure;
 use FormCompose\Configuration\ButtonConfig;
 use FormCompose\Configuration\FormConfig;
@@ -56,7 +56,7 @@ class FormBuilder extends ConfigurationBuilder implements RenderableInterface
     }
 
     /** Select the complete form's default action. */
-    public function submit(string|HtmlStringable|false|null $value, ?ButtonConfig $config = null): static
+    public function submit(string|HtmlStringableInterface|false|null $value, ?ButtonConfig $config = null): static
     {
         $this->updateFormConfig($this->config()->submit($value, $config));
 

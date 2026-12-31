@@ -4,7 +4,7 @@ use Cake\View\HtmlString;
 /**
  * @var \FormCompose\Rendering\Attributes $attributes
  * @var \FormCompose\Rendering\Attributes $titleAttributes
- * @var string|\Cake\View\HtmlStringable $title
+ * @var string|\Cake\View\HtmlStringableInterface $title
  * @var array<string, mixed> $templateData
  * @var list<\FormCompose\Form\FeedbackEntry> $entries
  */

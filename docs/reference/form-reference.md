@@ -75,7 +75,7 @@ instances, including those created by `FormConfig::builder()`:
 | `blueprint(?string)` | Append reusable field defaults and body declarations by alias or class. Calls accumulate in order; null clears the selection. |
 | `theme(Theme\|null)`, `renderer(?RendererInterface)` | Per-form rendering collaborators. |
 | `errorSummary(bool\|SummaryConfig = true)` | Configure the complete form's summary. |
-| `submit(string\|HtmlStringable\|false\|null, ?ButtonConfig)` | Configure the complete form's action; null uses translated Submit. |
+| `submit(string\|HtmlStringableInterface\|false\|null, ?ButtonConfig)` | Configure the complete form's action; null uses translated Submit. |
 | `withoutSubmit()` | Omit that action. |
 | `submitConfig(ButtonConfig)` | Configure its presentation and native button state. |
 
@@ -232,31 +232,36 @@ echo $form->submit('Save')
     ->attributes(['class' => 'button']);
 ```
 
-`submit(string|HtmlStringable $label, ButtonConfig|null $config = null): ButtonBuilder` creates
+`submit(string|HtmlStringableInterface $label, ButtonConfig|null $config = null): ButtonBuilder` creates
 a renderable button. Setters include `type(string)`, `name(?string)`,
 `value(mixed)`, `disabled(bool = true)`, and common presentation methods.
 Named enabled buttons participate in the submission contract after successful
-rendering. Ordinary labels are escaped; trusted markup requires `HtmlString`.
+rendering. Ordinary labels are escaped. For trusted markup, pass `HtmlString` or another
+implementation of `Cake\View\HtmlStringableInterface`.
 
 ## unlock() {#unlock}
 
-For a collection whose rows are added or removed in JavaScript, explicitly unlock
-its CakePHP dot path while the form is open:
+To let JavaScript omit a field in a collection, pass its full dot path while the
+form is open. The field can be unlocked before or after rendering it.
 
 ```php
 $form = $this->Form->bind($team);
 echo $form->open();
-$form->unlock('members');
+$form->unlock('members.0.name');
 echo $form->control('members.0.name');
+echo $form->control('members.0.email');
 echo $form->close();
 ```
 
-`unlock(string $path): void` allows the named field and its descendants to be
-omitted, changed, or added without failing CakePHP form protection. Other fields
-and form sessions retain their protection. Call it before or after rendering the
-collection's controls, while the form is open. Use it only for application-managed
-inputs, and validate and authorize submitted rows in the application. It requires
-an open session and does not enable protection when FormProtectionComponent is absent.
+With form protection enabled, the first member's name may be omitted. The email
+field must still be submitted. Validate and authorize all submitted values in
+the application.
+
+`unlock(string $path): void` uses CakePHP's exact and suffix matching rules.
+A short path such as `name` can match multiple fields. Unlocking `members` does
+not unlock `members.0.name` or permit arbitrary row additions or removals.
+Specify each field path that may vary. Calling `unlock()` requires an open session
+and does not enable protection when FormProtectionComponent is absent.
 
 ## close() {#close}
 
@@ -310,7 +315,7 @@ declare(strict_types=1);
  * @var \FormCompose\Configuration\ButtonConfig $submitConfig
  * @var string $summary
  * @var string $body
- * @var string|\Cake\View\HtmlStringable|false $submit
+ * @var string|\Cake\View\HtmlStringableInterface|false $submit
  */
 ?>
 <?= $summary ?>

@@ -6,7 +6,7 @@ namespace FormCompose\Form\Field;
 use BackedEnum;
 use Cake\Database\Type\EnumLabelInterface;
 use Cake\Utility\Inflector;
-use Cake\View\HtmlStringable;
+use Cake\View\HtmlStringableInterface;
 use FormCompose\Binding\EnumChoices;
 use FormCompose\Configuration\ChoiceConfig;
 use FormCompose\Configuration\ChoiceGroupConfig;
@@ -93,7 +93,7 @@ class Choices
 
         return new Choice(
             'item',
-            $text instanceof HtmlStringable ? $text : (string)$text,
+            $text instanceof HtmlStringableInterface ? $text : (string)$text,
             $this->createChoiceAttributes()->resolve($state, $attributes, $option),
             [],
             [
@@ -114,7 +114,7 @@ class Choices
             $label instanceof UnitEnum => new ChoiceConfig($label),
             default => new ChoiceConfig(
                 $value,
-                $label instanceof HtmlStringable || $label === null ? $label : (string)$label,
+                $label instanceof HtmlStringableInterface || $label === null ? $label : (string)$label,
             ),
         };
         if ($option->value instanceof UnitEnum) {

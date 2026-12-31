@@ -16,7 +16,7 @@ use FormCompose\Rendering\Attributes;
  * formTokenData on the request. Field types describe submitted names and locked
  * hidden values; optional buttons are unlocked. During closing, token values are
  * returned as attribute bags for the form's hidden-input templates.
- * Successful submissions are queued until closing so explicit collection unlocks
+ * Successful submissions are queued until closing so explicit field unlocks
  * apply regardless of when their inputs were rendered.
  *
  * Uses CakePHP's internal FormProtector API; supported CakePHP versions are tested
@@ -63,7 +63,7 @@ class FormProtection
     }
 
     /**
-     * Explicitly unlocked paths may vary or be omitted.
+     * Delegate exact and suffix matching to CakePHP without expanding collection paths.
      */
     public function optional(string $name): void
     {
